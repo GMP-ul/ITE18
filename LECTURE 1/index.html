@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A-Frame Experience</title>
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+</head>
+<body>
+
+  <a-scene>
+
+    <!--activity 1: Introduction-->
+    
+    <!-- <a-box position="0 1 -3" rotation="0 45 0" color="#4CC3D9"></a-box> -->
+    
+
+
+    <!-- ACT 2: creating 3D Objects with A-Frame primitives -->
+
+    <!-- (add a Box Primitive (green wall)) -->
+    <!-- <a-box color="#689F38"
+           width="7"
+           height="2.5"
+           depth="0.5">
+    </a-box> -->
+
+    <!-- (add a Cylinder Primitive) -->
+    <!-- <a-cylinder color="#616161"
+                height="2"
+                radius="2"
+                segments-radial="6"
+                open-ended="true"
+                side="double">
+    </a-cylinder> -->
+
+   <!--  Step 3 experiments: color="#FF0000", width="2" / radius="1", position="0 1 -5" -->
+    
+
+
+    <!-- ACT 3: positioning objects in 3D space -->
+         
+    <!-- (transform the green box into a panel) -->
+    <!-- <a-box color="#689F38"
+           width="8"
+           height="4.5"
+           depth="0.2"
+           position="0 3 -7">
+    </a-box> -->
+
+    <!-- (nest a gray circle inside the green panel (relative position)) -->
+    <!-- <a-box color="#689F38"
+           width="8"
+           height="4.5"
+           depth="0.2"
+           position="0 3 -7">
+      <a-circle color="#333333"
+                side="double"
+                position="2 0 0.11">
+      </a-circle>
+    </a-box> -->
+
+    <!-- (yellow circle with absolute positioning) -->
+    <!-- <a-circle color="#FFC107"
+              side="double"
+              position="-2 3 -6.89">
+    </a-circle> -->
+
+     <!-- (test relative positioning (change the parent panel position) -->
+
+    <!-- <a-box color="#689F38"
+           width="8"
+           height="4.5"
+           depth="0.2"
+           position="0 4 -8">
+    </a-box> -->
+
+
+    <!-- act4: rotation and relative rotation -->
+         
+
+    <!-- <a-box color="#689F38"
+           width="4"
+           height="2"
+           depth="0.2"
+           position="0 1 -7"
+           rotation="90 0 0">
+      <a-circle color="#333333"
+                side="double"
+                position="2 0 0"
+                rotation="90 0 0">
+      </a-circle>
+    </a-box>
+
+   
+    <a-circle color="#FFC107"
+              side="double"
+              position="-2 1 -7">
+    </a-circle>
+
+    
+    <a-cylinder color="#616161"
+                height="2"
+                radius="2"
+                segments-radial="6"
+                open-ended="true"
+                side="double"
+                position="0 1 0"
+                rotation="0 -90 90">
+    </a-cylinder>
+ -->
+
+
+    <!-- activity 5: scaling and Reflecting Entities -->
+    <!-- (Basic scaling on the yellow circle) -->
+    <!-- <a-circle color="#FFC107"
+              side="double"
+              position="-2 1 -8"
+              scale="2 2 1">
+    </a-circle> -->
+
+    <!-- (compound transformation on the rotated cylinder) -->
+    <!-- <a-cylinder color="#616161"
+                height="2"
+                radius="2"
+                segments-radial="6"
+                open-ended="true"
+                side="double"
+                position="0 1 0"
+                rotation="0 -90 90"
+                scale="2 2 2">
+    </a-cylinder> -->
+
+    <!-- (reflect the box (parent), the child gray circle inherits it) -->
+    <!-- <a-box color="#689F38"
+           width="4"
+           height="2"
+           depth="0.2"
+           position="0 1 -7"
+           rotation="90 0 0"
+           scale="-1 1 2"
+           side="back">
+      <a-circle color="#333333"
+                side="double"
+                position="2 0 0"
+                rotation="90 0 0">
+      </a-circle>
+    </a-box> -->
+
+    <!-- Negative scale on circles (mirror on the X axis) -->
+    <!-- <a-circle color="#FFC107" side="double" position="-2 1 -8" scale="-1 1 1"></a-circle>
+     -->
+
+
+    <!-- ACT 6: textures and materials -->
+         
+    <!-- asset management -->
+    <!-- <a-assets>
+      <img id="metal" src="06-IMGs/06-IMGs/rusty_metal_grid_diff_4k.jpg">
+      <img id="metal-NRM" src="06-IMGs/06-IMGs/rusty_metal_grid_disp_4k.png">
+      <img id="brick" src="06-IMGs/06-IMGs/broken_brick_wall_diff_4k.jpg">
+      <img id="brick-NRM" src="06-IMGs/06-IMGs/broken_brick_wall_disp_4k.png">
+    </a-assets> -->
+
+    <!-- Two boxes (blue metal box and brown brick box) -->
+    <!-- <a-box color="#8EACBB" width="4" height="4" depth="4" position="-2 1.5 -9"></a-box>
+    <a-box color="#795548" width="4" height="4" depth="4" position="2 1.5 -9"></a-box> -->
+
+    <!-- metal texture with normal map -->
+    <!-- <a-box color="#FFFFFF"
+           src="#metal"
+           normal-map="#metal-NRM"
+           normal-scale="1 -1"
+           roughness="0.5"
+           repeat="2 2"
+           width="4" height="4" depth="4"
+           position="-2 1.5 -9"
+           scale="-1 1 1"
+           side="double">
+    </a-box> -->
+
+    <!-- brick texture via the material attribute (scale -1 1 1 makes it an interior room) -->
+    <!-- <a-box material="color: #FFFFFF;
+                     src: #brick;
+                     repeat: 2 2;
+                     normal-map: #brick-NRM;
+                     normal-texture-repeat: 2 2;
+                     normal-scale: 1 -1;
+                     roughness: 0.9"
+           width="4" height="4" depth="4"
+           position="2 1.5 -9"
+           scale="-1 1 1"
+           side="double">
+    </a-box> -->
+
+    <!-- Standard material sphere (blue, glossy) -->
+    <!-- <a-sphere material="color: #0000AA; roughness: 0.2; shader: standard"
+              radius="0.5"
+              position="-2 1.5 -8">
+    </a-sphere> -->
+
+    <!-- (transparent flat shader sphere (red, semi-transparent)) -->
+    <!-- <a-sphere material="color: #AA0000;
+                        roughness: 0.2;
+                        shader: flat;
+                        opacity: 0.5"
+              radius="0.5"
+              position="2 1.5 -8">
+    </a-sphere> -->
+    
+
+
+    <!-- act 7: displaying Flat and curved images -->
+
+    <!-- (Asset management) -->
+    <!-- <a-assets>
+      <img id="L09-img-01" src="07/assets/L09-img-1024x768-flat.jpg">
+      <img id="L09-img-02" src="07/assets/L09-img-1024x768-curved.jpg">
+      <img id="L09-img-03" src="07/assets/L09-img-1024x768-curved-layout-R.jpg">
+      <img id="L09-img-04" src="07/assets/L09-img-1024x768-curved-layout-C.jpg">
+      <img id="L09-img-05" src="07/assets/L09-img-1024x768-curved-layout-L.jpg">
+    </a-assets> -->
+
+    <!-- Flat image (height = width / imageWidthPx * imageHeightPx = 0.75) -->
+    <!-- <a-image src="#L09-img-01"
+             position="0 1.5 -3"
+             width="1"
+             height="0.75"
+             scale="3 3 1">
+    </a-image> -->
+
+    <!-- Curved image (single panel) -->
+    <!-- <a-curvedimage src="#L09-img-02"
+                   theta-length="90"
+                   theta-start="135"
+                   radius="0.707"
+                   height="0.833"
+                   position="0 1.5 0"
+                   scale="3 3 3">
+    </a-curvedimage> -->
+
+    <!-- (Width reference box) -->
+    <!-- <a-box color="#AA0000"
+           opacity="0.5"
+           width="3"
+           height="0.1"
+           depth="3"
+           position="0 1.5 -1.5">
+    </a-box> -->
+
+    <!-- (3-panel curved layout (RIGHT, CENTER, LEFT)) -->
+    <!-- <a-curvedimage src="#L09-img-03"
+                   theta-length="50"
+                   theta-start="90"
+                   radius="0.5"
+                   height="0.327"
+                   position="0 1.5 0"
+                   scale="3 3 3">
+    </a-curvedimage> -->
+    <!-- <a-curvedimage src="#L09-img-04"
+                   theta-length="50"
+                   theta-start="155"
+                   radius="0.5"
+                   height="0.327"
+                   position="0 1.5 0"
+                   scale="3 3 3">
+    </a-curvedimage> -->
+    <!-- <a-curvedimage src="#L09-img-05"
+                   theta-length="50"
+                   theta-start="220"
+                   radius="0.5"
+                   height="0.327"
+                   position="0 1.5 0"
+                   scale="3 3 3">
+    </a-curvedimage> -->
+    
+
+
+    
+    <!-- ACTIVItY 8: breaking primitives into
+    Entities and components) -->
+         
+    <!-- <a-box></a-box> -->
+   
+
+    <!-- Background image asset -->
+    <a-assets>
+      <img id="L10-img-BG" src="08/assets/L10-img-background.jpg">
+    </a-assets>
+
+    <!-- Box primitive changed to red (compare with the entity below) -->
+    <a-box color="#AA0000" height="1.5" position="-1 0.5 -4"></a-box>
+
+    <!-- Custom entity that mimics the box primitive -->
+    <a-entity geometry="primitive: box; height: 1.5"
+              material="shader: standard; color: #AA0000"
+              position="1 0.5 -4">
+    </a-entity>
+
+    <!-- Background image -->
+    <a-image src="#L10-img-BG" position="0 1.6 -11" scale="12 9 1"></a-image>
+
+    <!-- Curved image recreated from base components (mimics a-curvedimage) -->
+    <a-entity geometry="primitive: cylinder;
+                        theta-length: 90;
+                        theta-start: 135;
+                        radius: 0.707;
+                        height: 0.833;
+                        open-ended: true"
+              material="shader: flat;
+                        color: #FFFFFF;
+                        side: double;
+                        src: #L10-img-BG"
+              position="0 1.5 0"
+              scale="-10 10 10">
+    </a-entity>
+
+  </a-scene>
+
+</body>
+</html>
