@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <title>Adding Lights and Shadows in A-Frame</title>
+</head>
+
+<body>
+    <a-scene>
+        <!-- Asset Management System -->
+        <!-- Download and move your 3D models to the ASSETs folder -->
+        <a-assets>
+            <img id="floor" src="assets5/floor-1024.jpg">
+			<!-- https://sketchfab.com/models/e512a5adb1904a71a1bd53c4a21b48d4 -->
+            <a-asset-item id="tl" src="assets5/traffic-light/traffic-light.gltf"></a-asset-item>
+			<!-- https://sketchfab.com/models/fdc8b5ba548243448f9b918ea7892786 -->
+            <a-asset-item id="ssl" src="assets5/suburban-street-lamp/suburban-street-lamp.gltf"></a-asset-item>
+            <!-- To troubleshoot issues related to renaming 3D objects check Lecture 14 -->
+        </a-assets>
+
+        <!-- Custom Light | Ambient -->
+        <a-entity light="type: ambient; intensity: 0.2">
+        </a-entity>
+
+        <!-- Custom Light | Directional -->
+        <a-entity light="type: directional; intensity: 0.2" position="-0.5 1 1">
+        </a-entity>
+
+        <!-- Sky -->
+        <a-sky color="#212121"></a-sky>
+
+        <!-- Ground -->
+        <a-plane src="#floor" rotation="-90 0 0" scale="5 5 1" repeat="2 2">
+        </a-plane>
+
+        <!-- Camera -->
+        <a-entity position="0 0 3">
+            <a-camera></a-camera>
+        </a-entity>
+
+        <!-- Your 3D Model 01 | Traffic Light -->
+        <a-entity gltf-model="#tl" position="-1 0.1 0" scale="0.7 0.7 0.7">
+        </a-entity>
+
+
+        <!-- Your 3D Model 02 | Suburban Street Lamp -->
+        <a-entity gltf-model="#ssl" position="2 1.2 0.85133" rotation="0 180 0">
+        </a-entity>
+
+        <!-- red light -->
+        <a-entity id="Red Light" light="color: #e52424; distance: 0.2; intensity: 4; type: point" position="-0.637 1.717 0.157"></a-entity>
+
+        <!-- Light-bulb -->
+         <a-entity id="Light-Bulb" light="color: #FFCC00; decay: 2; distance: 2; intensity: 4; type: point" position="0.953 2.032 0.847"></a-entity>
+
+         <!-- Light Cone -->
+        <a-entity id="Light-Cone" hp-mixed-reality-controls="" light="color: #FFCC00; decay: 2; penumbra: 0.3; type: spot" position="1.018 1.444 0.817" rotation="-81.030 0 0"></a-entity>
+
+    </a-scene>
+</body>
+</html>
